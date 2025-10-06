@@ -11,7 +11,15 @@ import {type User } from "@prisma/client";
 
 export const createUser = async (user: Omit<User, "id" | "createdAt" | "updatedAt">) => {
     // A controller.ts-ben még nincs a függvény elkészítve!!!!
-    const newUser = await prisma.user.create({data:user, select: {id:true, password:true, createdAt:true, updatedAt:true}});
-
-    return user;
+    let newUser;
+    let test;
+    try{
+        test = await prisma.user.findUnique({where:{email:user.email}})
+        if(!test){
+                const newUser = await prisma.user.create({data:user, select: {name:true, email:true, birthDate:true}});
+        }
+    }catch(error){
+        return newUser
+    }
+    return newUser;
 }
