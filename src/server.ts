@@ -9,10 +9,11 @@ const PORT = process.env.PORT ?? 8000;
 // console.log("A global tartalma: ************",global)
 
 const server = express();
+// Middleware metódus:
 server.use(cors());
 server.use(express.json());
-server.use("/api", router);
 server.use("/api", reqLogger, router)
+// server.use("/api", router);
 
 
 server.listen(PORT, () => console.log("Server is running in localhost:8000"));

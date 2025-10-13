@@ -24,9 +24,18 @@ export const createUser = async (user: Omit<User, "id" | "createdAt" | "updatedA
     return newUser;
 }
 
-/* export const getUsers= async()=>{
+export const getUsers = async () => {
+    let users;
     try{
-        users= await prisma.user.findMany()
-        return 
-    }
-} */
+        users = await prisma.user.findMany();
+        return users;
+    } catch(error) {
+        return users;
+    }   
+}
+
+export const removeUser = async (id: number) => {
+    let delUser;
+       delUser = await prisma.user.delete({where: { id }});
+       return delUser;
+}
